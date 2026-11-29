@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T11:59:11+08:00",
+ "updated": "2026-11-29T10:16:35+08:00",
  "oil": {
   "adjustments": [
    {
@@ -7014,7 +7014,7 @@
   "windows_passed": [],
   "next_window": {
    "date": "2026-12-11",
-   "days": 13,
+   "days": 12,
    "holiday_data": true
   },
   "estimate": {
@@ -7196,6 +7196,58 @@
   "xau_cny_g": 784.19,
   "brands": [
    {
+    "name": "中国黄金",
+    "gold": 1096.0,
+    "platinum": 520.0,
+    "bar": 798.0,
+    "date": "2026-11-29",
+    "premium": 40.2
+   },
+   {
+    "name": "老庙黄金",
+    "gold": 1093.0,
+    "platinum": 509.0,
+    "bar": 918.0,
+    "date": "2026-11-29",
+    "gold_chg": 28.0,
+    "premium": 39.8
+   },
+   {
+    "name": "潮宏基",
+    "gold": 1093.0,
+    "platinum": 509.0,
+    "bar": 965.0,
+    "date": "2026-11-29",
+    "gold_chg": 25.0,
+    "premium": 39.8
+   },
+   {
+    "name": "金至尊",
+    "gold": 1093.0,
+    "platinum": 509.0,
+    "bar": 965.0,
+    "date": "2026-11-29",
+    "gold_chg": 25.0,
+    "premium": 39.8
+   },
+   {
+    "name": "谢瑞麟",
+    "gold": 1093.0,
+    "platinum": null,
+    "bar": 965.0,
+    "date": "2026-11-29",
+    "premium": 39.8
+   },
+   {
+    "name": "周大福",
+    "gold": 1093.0,
+    "platinum": 509.0,
+    "bar": 965.0,
+    "date": "2026-11-29",
+    "gold_chg": 25.0,
+    "premium": 39.8
+   },
+   {
     "name": "周大生",
     "bar": null,
     "gold": 1093.0,
@@ -7205,93 +7257,49 @@
     "premium": 39.8
    },
    {
-    "name": "菜百首饰",
-    "gold": 1078.0,
-    "platinum": 520.0,
-    "bar": 960.0,
-    "date": "2026-11-28",
-    "gold_chg": 10.0,
-    "premium": 37.9
+    "name": "老凤祥",
+    "gold": 1092.0,
+    "platinum": 550.0,
+    "bar": 958.0,
+    "date": "2026-11-29",
+    "gold_chg": 22.0,
+    "premium": 39.6
    },
    {
     "name": "周生生",
-    "gold": 1072.0,
-    "platinum": 501.0,
-    "bar": 942.0,
-    "date": "2026-11-28",
-    "gold_chg": 20.0,
-    "premium": 37.1
-   },
-   {
-    "name": "老凤祥",
-    "gold": 1070.0,
-    "platinum": 550.0,
-    "bar": 938.0,
-    "date": "2026-11-28",
-    "gold_chg": 22.0,
-    "premium": 36.8
-   },
-   {
-    "name": "潮宏基",
-    "gold": 1068.0,
-    "platinum": 501.0,
-    "bar": 942.0,
-    "date": "2026-11-28",
-    "gold_chg": 25.0,
-    "premium": 36.6
-   },
-   {
-    "name": "金至尊",
-    "gold": 1068.0,
-    "platinum": 501.0,
-    "bar": 942.0,
-    "date": "2026-11-28",
-    "gold_chg": 25.0,
-    "premium": 36.6
-   },
-   {
-    "name": "谢瑞麟",
-    "gold": 1068.0,
-    "platinum": null,
-    "bar": 942.0,
-    "date": "2026-11-28",
-    "premium": 36.6
-   },
-   {
-    "name": "周大福",
-    "gold": 1068.0,
+    "gold": 1092.0,
     "platinum": 509.0,
-    "bar": 942.0,
-    "date": "2026-11-28",
-    "gold_chg": 25.0,
-    "premium": 36.6
+    "bar": 965.0,
+    "date": "2026-11-29",
+    "gold_chg": 20.0,
+    "premium": 39.6
    },
    {
     "name": "六福珠宝",
-    "gold": 1066.0,
-    "platinum": 501.0,
-    "bar": 942.0,
-    "date": "2026-11-28",
+    "gold": 1091.0,
+    "platinum": 509.0,
+    "bar": 965.0,
+    "date": "2026-11-29",
     "gold_chg": 25.0,
-    "premium": 36.3
+    "premium": 39.5
    },
    {
-    "name": "老庙黄金",
-    "gold": 1065.0,
-    "platinum": 501.0,
-    "bar": 890.0,
-    "date": "2026-11-28",
-    "gold_chg": 28.0,
-    "premium": 36.2
+    "name": "菜百首饰",
+    "gold": 1088.0,
+    "platinum": 520.0,
+    "bar": 970.0,
+    "date": "2026-11-29",
+    "gold_chg": 10.0,
+    "premium": 39.1
    },
    {
     "name": "周六福",
-    "gold": 1063.0,
-    "platinum": 521.0,
-    "bar": 942.0,
-    "date": "2026-11-28",
+    "gold": 1088.0,
+    "platinum": 529.0,
+    "bar": 965.0,
+    "date": "2026-11-29",
     "gold_chg": 25.0,
-    "premium": 35.9
+    "premium": 39.1
    },
    {
     "name": "金大福",
@@ -7301,14 +7309,6 @@
     "gold_chg": null,
     "date": "2026-11-27",
     "premium": 35.7
-   },
-   {
-    "name": "中国黄金",
-    "gold": 1058.0,
-    "platinum": 520.0,
-    "bar": 791.0,
-    "date": "2026-11-28",
-    "premium": 35.3
    },
    {
     "name": "深圳水贝（批发参考）",
@@ -7405,10 +7405,6 @@
    }
   ],
   "au_hist": [
-   [
-    "2025-10-24",
-    935.6
-   ],
    [
     "2025-10-27",
     930.79
@@ -8479,10 +8475,6 @@
    ]
   ],
   "xau_hist": [
-   [
-    "2025-10-24",
-    4112.1
-   ],
    [
     "2025-10-27",
     3981.74
@@ -9660,13 +9652,13 @@
    "name": "黄金9999 日线",
    "ok": true,
    "error": "",
-   "count": 268
+   "count": 267
   },
   {
    "name": "伦敦金日线",
    "ok": true,
    "error": "",
-   "count": 283
+   "count": 282
   }
  ]
 }
