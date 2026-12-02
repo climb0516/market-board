@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T10:34:52+08:00",
+ "updated": "2026-12-03T01:35:58+08:00",
  "oil": {
   "adjustments": [
    {
@@ -6270,27 +6270,19 @@
   },
   "crude": {
    "brent": {
-    "price": 91.1,
-    "prev": 90.44,
-    "chg_pct": 0.73,
-    "time": "2026-12-01T10:24+08:00"
+    "price": 94.87,
+    "prev": 94.79,
+    "chg_pct": 0.08,
+    "time": "2026-12-03T01:25+08:00"
    },
    "wti": {
-    "price": 82.89,
-    "prev": 82.4,
-    "chg_pct": 0.59,
-    "time": "2026-12-01T10:24+08:00"
+    "price": 86.59,
+    "prev": 86.41,
+    "chg_pct": 0.21,
+    "time": "2026-12-03T01:25+08:00"
    }
   },
   "brent_hist": [
-   [
-    "2026-03-23",
-    96.07
-   ],
-   [
-    "2026-03-24",
-    95.96
-   ],
    [
     "2026-03-25",
     98.06
@@ -7001,7 +6993,15 @@
    ],
    [
     "2026-11-30",
-    91.16
+    90.64
+   ],
+   [
+    "2026-12-01",
+    94.76
+   ],
+   [
+    "2026-12-02",
+    94.87
    ]
   ],
   "last_adj": {
@@ -7014,102 +7014,142 @@
   "windows_passed": [],
   "next_window": {
    "date": "2026-12-11",
-   "days": 10,
+   "days": 8,
    "holiday_data": true
   },
   "estimate": {
    "base_avg": 91.27,
-   "cur_avg": 91.16,
-   "est_ton": -6,
-   "est_liter92": -0.005,
-   "est_diesel_ton": -6,
-   "verdict": "搁浅",
-   "k": 1.007,
+   "cur_avg": 93.42,
+   "est_ton": 122,
+   "est_liter92": 0.098,
+   "est_diesel_ton": 117,
+   "verdict": "上调",
+   "k": 1.028,
    "per_liter": 0.0008,
    "per_liter_diesel": 0.000857,
    "diesel_k": 0.962,
-   "mae": 124,
-   "direction_hit": "16/16",
+   "mae": 117,
+   "direction_hit": "30/31",
    "backtest": [
     {
      "date": "2026-11-27",
-     "est": -315,
+     "est": -322,
      "actual": -440
     },
     {
      "date": "2026-11-13",
-     "est": -804,
+     "est": -822,
      "actual": -645
     },
     {
      "date": "2026-10-30",
-     "est": 336,
+     "est": 344,
      "actual": 345
     },
     {
      "date": "2026-09-25",
-     "est": 161,
+     "est": 165,
      "actual": 395
     },
     {
      "date": "2026-09-12",
-     "est": 468,
+     "est": 479,
      "actual": 260
     },
     {
      "date": "2026-08-29",
-     "est": 288,
+     "est": 294,
      "actual": 375
     },
     {
      "date": "2026-08-15",
-     "est": -272,
+     "est": -278,
      "actual": -230
     },
     {
      "date": "2026-08-01",
-     "est": 514,
+     "est": 526,
      "actual": 685
     },
     {
      "date": "2026-07-18",
-     "est": 371,
+     "est": 379,
      "actual": 300
     },
     {
      "date": "2026-07-04",
-     "est": -734,
+     "est": -750,
      "actual": -950
     },
     {
      "date": "2026-06-19",
-     "est": -442,
+     "est": -452,
      "actual": -515
     },
     {
      "date": "2026-06-05",
-     "est": -695,
+     "est": -710,
      "actual": -525
     },
     {
      "date": "2026-05-22",
-     "est": 91,
+     "est": 93,
      "actual": 75
     },
     {
      "date": "2026-05-09",
-     "est": 492,
+     "est": 503,
      "actual": 320
     },
     {
      "date": "2026-04-22",
-     "est": -363,
+     "est": -371,
      "actual": -555
     },
     {
      "date": "2026-04-08",
-     "est": 384,
+     "est": 119,
      "actual": 420
+    },
+    {
+     "date": "2026-03-24",
+     "est": 1022,
+     "actual": 1160
+    },
+    {
+     "date": "2026-03-10",
+     "est": 788,
+     "actual": 695
+    },
+    {
+     "date": "2026-02-25",
+     "est": 103,
+     "actual": 175
+    },
+    {
+     "date": "2026-02-04",
+     "est": 167,
+     "actual": 205
+    },
+    {
+     "date": "2026-01-21",
+     "est": 110,
+     "actual": 85
+    },
+    {
+     "date": "2025-12-23",
+     "est": -111,
+     "actual": -170
+    },
+    {
+     "date": "2025-12-09",
+     "est": -28,
+     "actual": -55
+    },
+    {
+     "date": "2025-11-25",
+     "est": -51,
+     "actual": -70
     }
    ]
   },
@@ -7123,252 +7163,248 @@
  "gold": {
   "quotes": {
    "xau": {
-    "price": 3606.99,
-    "prev": 3626.89,
-    "chg_pct": -0.55,
-    "time": "2026-12-01T10:34+08:00"
+    "price": 3647.08,
+    "prev": 3606.57,
+    "chg_pct": 1.12,
+    "time": "2026-12-03T01:35+08:00"
    },
    "gc": {
-    "price": 3630.8,
-    "prev": 3665.8,
-    "chg_pct": -0.95,
-    "time": "2026-12-01T10:24+08:00"
+    "price": 3669.5,
+    "prev": 3627.7,
+    "chg_pct": 1.15,
+    "time": "2026-12-03T01:26+08:00"
    },
    "au9999": {
-    "price": 772.45,
-    "prev": 784.93,
-    "chg_pct": -1.59,
-    "time": "2026-12-01T10:34+08:00"
+    "price": 781.5,
+    "prev": 773.8,
+    "chg_pct": 1.0,
+    "time": "2026-12-03T01:35+08:00"
    },
    "autd": {
-    "price": 772.28,
-    "prev": 784.4,
-    "chg_pct": -1.52,
-    "time": "2026-12-01T10:34+08:00"
+    "price": 782.08,
+    "prev": 773.29,
+    "chg_pct": 1.37,
+    "time": "2026-12-03T01:36+08:00"
    },
    "usdcnh": {
-    "price": 6.6536,
-    "prev": 6.6523,
-    "chg_pct": 0.02,
-    "time": "2026-12-01T10:34+08:00"
+    "price": 6.6633,
+    "prev": 6.6645,
+    "chg_pct": -0.02,
+    "time": "2026-12-03T01:36+08:00"
    }
   },
-  "xau_cny_g": 771.6,
+  "xau_cny_g": 781.31,
   "brands": [
-   {
-    "name": "老凤祥",
-    "gold": 1103.0,
-    "platinum": 550.0,
-    "bar": 968.0,
-    "date": "2026-12-01",
-    "gold_chg": 11.0,
-    "premium": 42.8
-   },
-   {
-    "name": "潮宏基",
-    "gold": 1103.0,
-    "platinum": 516.0,
-    "bar": 973.0,
-    "date": "2026-12-01",
-    "gold_chg": 10.0,
-    "premium": 42.8
-   },
-   {
-    "name": "金至尊",
-    "gold": 1103.0,
-    "platinum": 516.0,
-    "bar": 973.0,
-    "date": "2026-12-01",
-    "gold_chg": 10.0,
-    "premium": 42.8
-   },
-   {
-    "name": "谢瑞麟",
-    "gold": 1103.0,
-    "platinum": null,
-    "bar": 973.0,
-    "date": "2026-12-01",
-    "premium": 42.8
-   },
-   {
-    "name": "周大福",
-    "gold": 1103.0,
-    "platinum": 500.0,
-    "bar": 973.0,
-    "date": "2026-12-01",
-    "gold_chg": -18.0,
-    "premium": 42.8
-   },
-   {
-    "name": "周大生",
-    "bar": null,
-    "gold": 1103.0,
-    "platinum": 516.0,
-    "gold_chg": 10.0,
-    "date": "2026-11-30",
-    "premium": 42.8
-   },
-   {
-    "name": "老庙黄金",
-    "gold": 1101.0,
-    "platinum": 516.0,
-    "bar": 926.0,
-    "date": "2026-12-01",
-    "gold_chg": 8.0,
-    "premium": 42.5
-   },
-   {
-    "name": "六福珠宝",
-    "gold": 1101.0,
-    "platinum": 516.0,
-    "bar": 973.0,
-    "date": "2026-12-01",
-    "gold_chg": -18.0,
-    "premium": 42.5
-   },
-   {
-    "name": "周生生",
-    "gold": 1100.0,
-    "platinum": 516.0,
-    "bar": 973.0,
-    "date": "2026-12-01",
-    "gold_chg": -20.0,
-    "premium": 42.4
-   },
-   {
-    "name": "周六福",
-    "gold": 1098.0,
-    "platinum": 536.0,
-    "bar": 973.0,
-    "date": "2026-12-01",
-    "gold_chg": -18.0,
-    "premium": 42.1
-   },
-   {
-    "name": "中国黄金",
-    "gold": 1096.0,
-    "platinum": 520.0,
-    "bar": 799.9,
-    "date": "2026-12-01",
-    "premium": 41.9
-   },
-   {
-    "name": "金大福",
-    "bar": null,
-    "gold": 1096.0,
-    "platinum": 476.0,
-    "gold_chg": 35.0,
-    "date": "2026-11-30",
-    "premium": 41.9
-   },
    {
     "name": "菜百首饰",
     "gold": 1088.0,
     "platinum": 520.0,
     "bar": 970.0,
-    "date": "2026-12-01",
+    "date": "2026-12-03",
     "gold_chg": null,
-    "premium": 40.9
+    "premium": 39.2
+   },
+   {
+    "name": "潮宏基",
+    "gold": 1077.0,
+    "platinum": 499.0,
+    "bar": 950.0,
+    "date": "2026-12-03",
+    "gold_chg": -8.0,
+    "premium": 37.8
+   },
+   {
+    "name": "金至尊",
+    "gold": 1077.0,
+    "platinum": 499.0,
+    "bar": 950.0,
+    "date": "2026-12-03",
+    "gold_chg": -8.0,
+    "premium": 37.8
+   },
+   {
+    "name": "谢瑞麟",
+    "gold": 1077.0,
+    "platinum": null,
+    "bar": 950.0,
+    "date": "2026-12-03",
+    "premium": 37.8
+   },
+   {
+    "name": "周大福",
+    "gold": 1077.0,
+    "platinum": 499.0,
+    "bar": 950.0,
+    "date": "2026-12-03",
+    "gold_chg": -8.0,
+    "premium": 37.8
+   },
+   {
+    "name": "周大生",
+    "bar": null,
+    "gold": 1077.0,
+    "platinum": 499.0,
+    "gold_chg": -8.0,
+    "date": "2026-12-02",
+    "premium": 37.8
+   },
+   {
+    "name": "周生生",
+    "gold": 1076.0,
+    "platinum": 499.0,
+    "bar": 950.0,
+    "date": "2026-12-03",
+    "gold_chg": -4.0,
+    "premium": 37.7
+   },
+   {
+    "name": "老凤祥",
+    "gold": 1075.0,
+    "platinum": 550.0,
+    "bar": 942.0,
+    "date": "2026-12-03",
+    "gold_chg": -11.0,
+    "premium": 37.6
+   },
+   {
+    "name": "六福珠宝",
+    "gold": 1075.0,
+    "platinum": 499.0,
+    "bar": 950.0,
+    "date": "2026-12-03",
+    "gold_chg": -8.0,
+    "premium": 37.6
+   },
+   {
+    "name": "周六福",
+    "gold": 1072.0,
+    "platinum": 519.0,
+    "bar": 950.0,
+    "date": "2026-12-03",
+    "gold_chg": -8.0,
+    "premium": 37.2
+   },
+   {
+    "name": "老庙黄金",
+    "gold": 1072.0,
+    "platinum": 499.0,
+    "bar": 897.0,
+    "date": "2026-12-03",
+    "gold_chg": -8.0,
+    "premium": 37.2
+   },
+   {
+    "name": "金大福",
+    "bar": null,
+    "gold": 1070.0,
+    "platinum": 449.0,
+    "gold_chg": -8.0,
+    "date": "2026-12-02",
+    "premium": 36.9
+   },
+   {
+    "name": "中国黄金",
+    "gold": 1069.0,
+    "platinum": 520.0,
+    "bar": 800.4,
+    "date": "2026-12-03",
+    "premium": 36.8
    },
    {
     "name": "深圳水贝（批发参考）",
     "bar": null,
-    "gold": 880.0,
-    "platinum": 343.0,
-    "gold_chg": 2.0,
-    "date": "2026-11-30",
-    "premium": 13.9
+    "gold": 862.0,
+    "platinum": 333.0,
+    "gold_chg": -5.0,
+    "date": "2026-12-02",
+    "premium": 10.3
    }
   ],
   "banks": [
    {
-    "name": "农行传世之宝金条",
-    "price": 785.2,
-    "premium": 1.7
-   },
-   {
     "name": "中国银行金条",
-    "price": 786.54,
-    "premium": 1.8
+    "price": 783.98,
+    "premium": 0.3
    },
    {
     "name": "建设银行龙鼎金条",
-    "price": 787.5,
-    "premium": 1.9
+    "price": 784.0,
+    "premium": 0.3
+   },
+   {
+    "name": "农行传世之宝金条",
+    "price": 785.0,
+    "premium": 0.4
    },
    {
     "name": "工商银行如意金条",
-    "price": 788.66,
-    "premium": 2.1
+    "price": 787.08,
+    "premium": 0.7
    },
    {
     "name": "和谐平安金条",
-    "price": 790.7,
-    "premium": 2.4
+    "price": 788.3,
+    "premium": 0.9
    },
    {
     "name": "浦发银行投资金条",
-    "price": 802.0,
-    "premium": 3.8
+    "price": 795.0,
+    "premium": 1.7
    }
   ],
   "recycle": [
    {
     "name": "24K金回收",
-    "price": 757.0,
-    "date": "2026-12-01"
+    "price": 754.0,
+    "date": "2026-12-02"
    },
    {
     "name": "18K金回收",
     "price": 564.0,
-    "date": "2026-12-01"
+    "date": "2026-12-02"
    },
    {
     "name": "14K金回收",
-    "price": 436.0,
-    "date": "2026-12-01"
+    "price": 435.0,
+    "date": "2026-12-02"
    },
    {
     "name": "pd950钯金回收",
     "price": 157.0,
-    "date": "2026-12-01"
+    "date": "2026-12-02"
    },
    {
     "name": "pd990钯金回收",
     "price": 164.0,
-    "date": "2026-12-01"
+    "date": "2026-12-02"
    },
    {
     "name": "pd999钯金回收",
-    "price": 165.0,
-    "date": "2026-12-01"
+    "price": 166.0,
+    "date": "2026-12-02"
    },
    {
     "name": "黄金回收",
-    "price": 761.0,
-    "date": "2026-12-01"
+    "price": 760.0,
+    "date": "2026-12-02"
    },
    {
     "name": "925银条回收",
-    "price": 7.5,
-    "date": "2026-12-01"
+    "price": 7.47,
+    "date": "2026-12-02"
    },
    {
     "name": "足银回收",
-    "price": 8.64,
-    "date": "2026-12-01"
+    "price": 8.63,
+    "date": "2026-12-02"
    },
    {
     "name": "24K金回收",
-    "price": 771.0,
-    "date": "2026-11-30"
+    "price": 757.0,
+    "date": "2026-12-01"
    }
   ],
   "au_hist": [
-   [
-    "2025-10-27",
-    930.79
-   ],
    [
     "2025-10-28",
     896.6
@@ -8431,14 +8467,22 @@
    ],
    [
     "2026-11-30",
-    786.02
+    784.93
+   ],
+   [
+    "2026-12-01",
+    779.99
+   ],
+   [
+    "2026-12-02",
+    773.8
+   ],
+   [
+    "2026-12-03",
+    781.5
    ]
   ],
   "xau_hist": [
-   [
-    "2025-10-27",
-    3981.74
-   ],
    [
     "2025-10-28",
     3952.71
@@ -9565,7 +9609,15 @@
    ],
    [
     "2026-11-30",
-    3670.45
+    3626.89
+   ],
+   [
+    "2026-12-01",
+    3606.57
+   ],
+   [
+    "2026-12-02",
+    3647.1
    ]
   ]
  },
@@ -9596,9 +9648,9 @@
   },
   {
    "name": "布伦特日线",
-   "ok": false,
-   "error": "RemoteDisconnected: Remote end closed connection without response",
-   "count": 0
+   "ok": true,
+   "error": "",
+   "count": 398
   },
   {
    "name": "品牌 / 银行金条 / 回收价（汇率表）",
@@ -9614,15 +9666,15 @@
   },
   {
    "name": "黄金9999 日线",
-   "ok": false,
-   "error": "RemoteDisconnected: Remote end closed connection without response",
-   "count": 0
+   "ok": true,
+   "error": "",
+   "count": 269
   },
   {
    "name": "伦敦金日线",
-   "ok": false,
-   "error": "RemoteDisconnected: Remote end closed connection without response",
-   "count": 0
+   "ok": true,
+   "error": "",
+   "count": 284
   }
  ]
 }
