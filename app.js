@@ -116,8 +116,56 @@ async function coinbase(id) {
     high: +d.high, low: +d.low, open: prev, vol: +d.volume, time: Date.now() };
 }
 // 分时：beticks 是交易时段的秒数，前三个为竞价 / 开盘 / 收盘，之后两两成对为连续交易时段
+let emSparkDown = 0;              // 东方财富分时最近一次失败的时间；5 分钟内先走腾讯，免得每张图都等超时
 async function fetchSpark(id) {
-  const d = await jsonp(`https://push2his.eastmoney.com/api/qt/stock/trends2/get?secid=${id}&ut=${EM_UT}&fields1=f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13&fields2=f51,f53&iscr=0&ndays=1`);
+  if (id.startsWith('coinbase.')) return sparkCoinbase(id);
+  const order = Date.now() - emSparkDown < 300000 ? [sparkQQ, sparkEM] : [sparkEM, sparkQQ];
+  try { return await order[0](id); } catch { return order[1](id); }
+}
+// 东方财富代码 → 腾讯分时代码；期指、日韩欧指数、汇率等腾讯没有，返回 null
+const QQ_INDEX = { '100.HSI': 'hkHSI', '100.HSCEI': 'hkHSCEI', '124.HSTECH': 'hkHSTECH', '100.DJIA': 'us.DJI', '100.SPX': 'us.INX', '100.NDX': 'us.NDX' };
+function qqCode(id) {
+  if (QQ_INDEX[id]) return QQ_INDEX[id];
+  const [m, c] = id.split('.');
+  if (m === '1') return 'sh' + c;
+  if (m === '0') return (/^(4|8|92)/.test(c) ? 'bj' : 'sz') + c;
+  if (m === '116') return 'hk' + c.padStart(5, '0');
+  const ex = { 105: 'OQ', 106: 'N', 107: 'AM' }[m];
+  return ex ? `us${c.replace('_', '.')}.${ex}` : null;
+}
+// 腾讯只当兜底，请求要省：最多 3 个并发、5 分钟刷新一次；被拒绝（限流）就停 10 分钟，不换地址硬取
+const QQ_EVERY = 300000, QQ_PAUSE = 600000;
+let qqDown = 0, qqBusy = 0;
+const qqWait = [];
+async function sparkQQ(id) {
+  const code = qqCode(id);
+  if (!code) throw new Error('unsupported');
+  if (qqBusy >= 3) await new Promise(ok => qqWait.push(ok)); else qqBusy++;
+  try {
+    if (Date.now() - qqDown < QQ_PAUSE) throw new Error('paused');
+    return await sparkQQGet(code);
+  } finally { const next = qqWait.shift(); if (next) next(); else qqBusy--; }
+}
+async function sparkQQGet(code) {
+  const r = await fetch(`https://web.ifzq.gtimg.cn/appstock/app/${code.startsWith('us') ? 'UsMinute' : 'minute'}/query?code=${code}`, { signal: AbortSignal.timeout(8000) })
+    .then(x => { if (!x.ok) throw new Error('HTTP ' + x.status); return x; }).catch(e => { qqDown = Date.now(); throw e; });
+  const d = (await r.json())?.data?.[code], day = String(d?.data?.date || '');
+  const date = /^\d{8}$/.test(day) ? `${day.slice(0, 4)}-${day.slice(4, 6)}-${day.slice(6)}` : '';
+  const pts = (d?.data?.data || []).map(x => { const [t, v] = x.split(' '); return { t: `${date} ${t.slice(0, 2)}:${t.slice(2)}`, v: +v }; }).filter(p => p.v > 0);
+  if (!date || pts.length < 2) throw new Error('empty');
+  const slots = code.startsWith('us') ? 391 : code.startsWith('hk') ? 332 : 242;
+  return { pre: +d.qt?.[code]?.[4] || null, pts, slots: Math.max(slots, pts.length), via: '腾讯证券', _at: Date.now() };
+}
+// 比特币：Coinbase 近 24 小时，5 分钟一根（返回 [时间, 低, 高, 开, 收, 量]，新的在前）
+async function sparkCoinbase(id) {
+  const end = new Date(), start = new Date(end - 86400e3);
+  const d = await fetch(`https://api.exchange.coinbase.com/products/${id.split('.')[1]}/candles?granularity=300&start=${start.toISOString()}&end=${end.toISOString()}`).then(r => r.json());
+  if (!Array.isArray(d) || d.length < 2) throw new Error('empty');
+  const pts = d.reverse().map(k => ({ t: mdhm(k[0] * 1000), v: k[4] }));
+  return { pre: d[0][3], pts, slots: pts.length };
+}
+async function sparkEM(id) {
+  const d = await jsonp(`https://push2his.eastmoney.com/api/qt/stock/trends2/get?secid=${id}&ut=${EM_UT}&fields1=f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13&fields2=f51,f53&iscr=0&ndays=1`).catch(e => { emSparkDown = Date.now(); throw e; });
   const data = d?.data;
   if (!data?.trends?.length) throw new Error('empty');
   const pts = data.trends.map(t => { const [time, v] = t.split(','); return { t: time, v: +v }; });
@@ -246,7 +294,10 @@ const starBtn = (id, name) => mktOf(id)
 
 // ── 迷你分时图 ──
 let sparkSeq = 0;
+// 走势取不到时写明行情停在什么时候，不一直显示加载占位
+const quoteAt = q => (q?.time ? `行情停在 ${mdhm(q.time)}` : '');
 function sparkSVG(sp, q, size) {
+  if (sp?.err) return `<div class="spark-off ${size || ''}">走势暂时取不到${q?.time ? `<br>${quoteAt(q)}` : ''}</div>`;
   if (!sp || sp.pts.length < 2) return `<div class="spark skel ${size || ''}"></div>`;
   const W = 200, H = size === 'big' ? 64 : 40, vs = sp.pts.map(p => p.v), pre = sp.pre ?? vs[0];
   const min = Math.min(...vs, pre), max = Math.max(...vs, pre), span = max - min || 1;
@@ -441,8 +492,23 @@ const CONCEPT_NOISE = /_$|股通|MSCI|富时|标准普尔|融资融券|重仓|�
 const RANK_FS = { CN: 'm:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23', HK: 'm:116+t:3,m:116+t:4', US: 'm:105,m:106,m:107' };
 async function loadSectors() {
   const fs = S.sectorKind === 'concept' ? 'm:90+t:3' : 'm:90+t:2';
+  const kind = S.sectorKind;
   const rows = await clist(fs, 'f3', 1, 500, 'f12,f14,f3,f20,f128,f136');
-  S.sectors = { kind: S.sectorKind, rows: rows.filter(r => typeof r.f3 === 'number'), live: true };
+  if (!rows.length) throw new Error('empty');
+  S.sectors = { kind, rows: rows.filter(r => typeof r.f3 === 'number'), live: true, at: Date.now() };
+  S.sectorErr = false;
+}
+// 实时板块取不到：之前取到过就标明停在几点，否则用快照
+function sectorFailed() {
+  S.sectorErr = true;
+  if (S.sectors) S.sectors.live = false;
+}
+function sectorNote(sec) {
+  if (!sec || sec.live) return '';
+  if (sec.at) return ` · 实时接口断开，数据停在 ${mdhm(sec.at)}`;
+  const m = S.snap?.sectors_meta?.[S.sectorKind];
+  if (!m) return ` · 快照数据`;
+  return ` · 快照：${m.trade ? m.trade.slice(5) + ' 行情' : '抓取于 ' + mdhm(m.fetched)}（${esc(m.source)}）`;
 }
 async function loadRanks() {
   const m = S.rankMkt, by = S.rankBy;
@@ -460,7 +526,7 @@ function heatColor(p) {
 }
 function renderSectors() {
   const sec = S.sectors && S.sectors.kind === S.sectorKind ? S.sectors : (S.snap?.sectors?.[S.sectorKind] ? { rows: S.snap.sectors[S.sectorKind], live: false } : null);
-  let heat = '<div class="heat">' + '<div class="ht skel"></div>'.repeat(24) + '</div>', lists = '';
+  let heat = S.sectorErr ? '<div class="empty">板块数据暂时取不到，稍后会自动重试</div>' : '<div class="heat">' + '<div class="ht skel"></div>'.repeat(24) + '</div>', lists = '';
   const concept = S.sectorKind === 'concept';
   const rows = sec?.rows ? (concept ? sec.rows.filter(r => !CONCEPT_NOISE.test(r.f14)) : sec.rows) : [];
   if (rows.length) {
@@ -488,11 +554,11 @@ function renderSectors() {
       <td style="text-align:left"><div class="nm-row">${logoHTML(q.id, q.name)}<div class="nm"><b>${esc(q.name)}</b><small>${esc(q.code)}</small></div></div></td>
       <td class="num"><b>${fmtPx(q.price)}</b></td><td class="num"><span class="pct-pill ${cls(q.pct)}">${fmtPct(q.pct)}</span></td>
       <td class="num hide-m">${fmtBig(q.amt)}</td><td class="num hide-m">${fmtBig(q.cap)}</td><td class="ops">${starBtn(q.id, q.name)}</td></tr>`).join('')}</tbody></table>`
-    : '<div class="empty">暂无数据</div>') : '<div class="empty">加载中…</div>';
+    : '<div class="empty">榜单暂时取不到，稍后会自动重试</div>') : '<div class="empty">加载中…</div>';
 
   $('#view-sectors').innerHTML = `
     <section class="hero"><div><h1>板块<em>榜单</em></h1><p>A 股行业 / 概念板块涨跌，以及 A 股、港股、美股的涨跌幅与成交额榜。交易时段每 ${SECTOR_EVERY / 1000} 秒刷新。</p></div></section>
-    <h2 class="section-title">A 股板块热力图<small>${concept ? '按总市值取前 60 个概念' : '申万一级行业'}，颜色越深涨跌越大${sec && !sec.live ? ' · 快照数据' : ''}</small>
+    <h2 class="section-title">A 股板块热力图<small>${concept ? '按总市值取前 60 个概念' : '申万一级行业'}，颜色越深涨跌越大${sectorNote(sec)}</small>
       <span class="spacer"></span><span class="seg">${[['industry', '行业'], ['concept', '概念']].map(([k, l]) => `<button data-sector="${k}" class="${S.sectorKind === k ? 'active' : ''}">${l}</button>`).join('')}</span></h2>
     <div class="panel">${heat}</div>
     ${lists}
@@ -500,7 +566,7 @@ function renderSectors() {
       <span class="seg">${[['CN', 'A 股'], ['HK', '港股'], ['US', '美股']].map(([k, l]) => `<button data-rank-mkt="${k}" class="${S.rankMkt === k ? 'active' : ''}">${l}</button>`).join('')}</span>
       <span class="seg">${[['gain', '涨幅'], ['loss', '跌幅'], ['amt', '成交额']].map(([k, l]) => `<button data-rank-by="${k}" class="${S.rankBy === k ? 'active' : ''}">${l}</button>`).join('')}</span></h2>
     <div class="panel"><div class="table-wrap">${rank}</div></div>
-    <p class="note">港股、美股暂无可用的行业板块数据，可看涨跌榜。数据来自东方财富。</p>`;
+    <p class="note">港股、美股暂无可用的行业板块数据，可看涨跌榜。实时数据来自东方财富，连不上时板块用快照（东方财富或腾讯证券）。</p>`;
 }
 
 // ── 视图：嵌入模块（汇率 / 油价金价） ──
@@ -663,11 +729,11 @@ function paintChart() {
   if (!d || !box) return;
   let chart;
   if (d.id.startsWith('coinbase.')) chart = '<div class="empty">比特币暂无图表</div>';
-  else if (d.data === 'error') chart = '<div class="empty">图表数据加载失败</div>';
+  else if (d.data === 'error') chart = `<div class="empty">图表暂时取不到${S.q[d.id]?.time ? '，' + quoteAt(S.q[d.id]) : ''}</div>`;
   else if (!d.data) chart = '<div class="skel" style="height:300px;border-radius:10px"></div>';
   else chart = d.period === 'trend' ? trendChart(d.data, S.q[d.id]) : klineChart(d.data);
   $('#d-periods').innerHTML = PERIODS.map(([k, l]) => `<button data-period="${k}" class="${d.period === k ? 'active' : ''}">${l}</button>`).join('');
-  $('#d-chart-note').textContent = d.period === 'trend' ? '当日分时' : '前复权 · 最近 120 根';
+  $('#d-chart-note').textContent = d.period === 'trend' ? (d.data?.pts ? `${d.data.pts[0].t.slice(5, 10)} 分时${d.data.via ? ' · ' + d.data.via : ''}` : '分时') : '前复权 · 最近 120 根';
   box.innerHTML = chart + '<div class="tip" id="ktip"></div>';
   bindChartHover();
 }
@@ -888,11 +954,13 @@ let lastSpark = 0;
 async function refreshSparks(force) {
   if (!force && Date.now() - lastSpark < SPARK_EVERY) return;
   lastSpark = Date.now();
-  const items = S.cfg.indices.flatMap(g => g.items).filter(it => !it.id.startsWith('coinbase.'));
+  const items = S.cfg.indices.flatMap(g => g.items);
   await Promise.all(items.map(async it => {
     // 休市的市场只在第一次加载时取一次
-    if (!force && S.spark[it.id] && it.mkt !== '24H' && !['open', 'pre'].includes(mstatus(it.mkt).key)) return;
-    try { S.spark[it.id] = await fetchSpark(it.id); } catch {}
+    const old = S.spark[it.id];
+    if (!force && old && !old.err && it.mkt !== '24H' && !['open', 'pre'].includes(mstatus(it.mkt).key)) return;
+    if (!force && old?.via && Date.now() - old._at < QQ_EVERY) return;
+    try { S.spark[it.id] = await fetchSpark(it.id); } catch { if (!old || old.err) S.spark[it.id] = { err: true, pts: [] }; }
   }));
 }
 // 卡片视图的个股分时：只取当前分组；休市的取过一次就不再取
@@ -901,8 +969,8 @@ async function refreshStockSparks() {
   const now = Date.now();
   await Promise.all(stockIds(S.stockGroup).map(async id => {
     const sp = S.spark[id];
-    if (sp && (now - sp._at < SPARK_EVERY || !['open', 'pre'].includes(mstatus(mktOf(id)).key))) return;
-    try { S.spark[id] = { ...(await fetchSpark(id)), _at: now }; } catch {}
+    if (sp && (now - sp._at < (sp.via ? QQ_EVERY : SPARK_EVERY) || (!sp.err && !['open', 'pre'].includes(mstatus(mktOf(id)).key)))) return;
+    try { S.spark[id] = { ...(await fetchSpark(id)), _at: now }; } catch { if (!sp || sp.err) S.spark[id] = { err: true, pts: [], _at: now }; }
   }));
 }
 let lastSector = 0;
@@ -910,7 +978,7 @@ async function refreshSectors(force) {
   if (S.tab !== 'sectors') return;
   if (!force && Date.now() - lastSector < SECTOR_EVERY) return;
   lastSector = Date.now();
-  await Promise.all([loadSectors().catch(() => {}), loadRanks().catch(() => { S.ranks = { mkt: S.rankMkt, by: S.rankBy, rows: [] }; })]);
+  await Promise.all([loadSectors().catch(sectorFailed), loadRanks().catch(() => { S.ranks = { mkt: S.rankMkt, by: S.rankBy, rows: [] }; })]);
 }
 function applySnapshot() {
   if (!S.snap) return;
@@ -1033,7 +1101,7 @@ document.addEventListener('click', e => {
     return;
   }
   const sec = t.closest('[data-sector]');
-  if (sec) { S.sectorKind = sec.dataset.sector; store.set('sectorKind', S.sectorKind); renderSectors(); loadSectors().then(renderSectors, () => {}); return; }
+  if (sec) { S.sectorKind = sec.dataset.sector; store.set('sectorKind', S.sectorKind); renderSectors(); loadSectors().catch(sectorFailed).then(renderSectors); return; }
   const rm = t.closest('[data-rank-mkt],[data-rank-by]');
   if (rm) {
     if (rm.dataset.rankMkt) { S.rankMkt = rm.dataset.rankMkt; store.set('rankMkt', S.rankMkt); }
